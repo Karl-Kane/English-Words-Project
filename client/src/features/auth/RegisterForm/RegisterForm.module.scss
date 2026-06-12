@@ -1,0 +1,81 @@
+.card {
+  @include card;
+  width: 100%;
+  max-width: 400px;
+  margin: 48px auto 0;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.title {
+  font-size: 24px;
+  text-align: center;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 500;
+  color: $color-text-muted;
+}
+
+.input {
+  padding: 10px 12px;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background: $color-surface;
+  font-size: 15px;
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 0;
+    border-color: $color-primary;
+  }
+}
+
+.fieldError {
+  color: $color-error;
+  font-size: 13px;
+}
+
+.serverError {
+  background: $color-error-soft;
+  color: $color-error;
+  border-radius: $radius-md;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: $color-text-muted;
+  font-size: 13px;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: $color-border;
+  }
+}
+
+.switch {
+  text-align: center;
+  font-size: 14px;
+  color: $color-text-muted;
+
+  a {
+    color: $color-primary;
+    font-weight: 500;
+  }
+}

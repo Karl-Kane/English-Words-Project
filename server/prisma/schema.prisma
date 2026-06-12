@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum CefrLevel {
+  A1
+  A2
+  B1
+  B2
+  C1
+  C2
+}
+
+enum WordStatus {
+  SEEN
+  LEARNED
+}
+
+enum AuthProvider {
+  LOCAL
+  GOOGLE
+}
+
+model User {
+  id           String       @id @default(cuid())
+  email        String       @unique
+  passwordHash String?
+  googleId     String?      @unique
+  provider     AuthProvider @default(LOCAL)
+  currentLevel CefrLevel    @default(A1)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  progress     UserWordProgress[]
+  refreshTokens RefreshToken[]
+}
+
+model Word {
+  id            Int       @id @default(autoincrement())
+  word          String    @unique
+  transcription String
+  translation   String
+  level         CefrLevel
+  partOfSpeech  String?
+
+  progress      UserWordProgress[]
+
+  @@index([level])
+}
+
+model UserWordProgress {
+  userId    String
+  wordId    Int
+  status    WordStatus @default(SEEN)
+  shownAt   DateTime   @default(now())
+  learnedAt DateTime?
+
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  word      Word       @relation(fields: [wordId], references: [id], onDelete: Cascade)
+
+  @@id([userId, wordId])
+  @@index([userId, status])
+}
+
+model RefreshToken {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  revokedAt DateTime?
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}

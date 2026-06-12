@@ -1,0 +1,28 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 560px;
+}
+
+.title {
+  font-size: 26px;
+}
+
+.section {
+  @include card;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sectionTitle {
+  font-size: 18px;
+}
+
+.email {
+  color: $color-text-muted;
+  font-size: 15px;
+}

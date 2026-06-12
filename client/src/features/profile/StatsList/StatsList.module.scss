@@ -1,0 +1,46 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rowHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.level {
+  font-weight: 600;
+}
+
+.count {
+  color: $color-text-muted;
+}
+
+.bar {
+  height: 8px;
+  border-radius: 4px;
+  background: $color-border;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: $color-primary;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.error {
+  color: $color-error;
+  font-size: 14px;
+}

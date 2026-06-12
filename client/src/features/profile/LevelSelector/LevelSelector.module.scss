@@ -1,0 +1,43 @@
+.selector {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 500;
+  color: $color-text-muted;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.select {
+  flex: 1;
+  min-width: 200px;
+  padding: 10px 12px;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background: $color-surface;
+  font-size: 15px;
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 0;
+    border-color: $color-primary;
+  }
+}
+
+.success {
+  color: $color-success;
+  font-size: 14px;
+}
+
+.error {
+  color: $color-error;
+  font-size: 14px;
+}

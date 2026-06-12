@@ -1,0 +1,23 @@
+@use './reset';
+
+html,
+body,
+#root {
+  min-height: 100vh;
+}
+
+body {
+  font-family: $font-family;
+  background: $color-bg;
+  color: $color-text;
+  font-size: 16px;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+}
+
+::selection {
+  background: $color-primary-soft;
+}
